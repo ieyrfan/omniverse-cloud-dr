@@ -1,0 +1,6 @@
+# For this portfolio demonstration, we are using Python's built-in urllib
+# to make API requests to OpenAI. Therefore, no external dependencies 
+# are strictly required for the Lambda package. 
+
+# If you decide to upgrade to the official OpenAI SDK later, uncomment this:
+# openai==1.12.0

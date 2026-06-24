@@ -1,0 +1,35 @@
+name: Infrastructure Security Scan
+
+on: [push, pull_request]
+
+jobs:
+  tfsec:
+    name: tfsec Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Run tfsec
+        uses: aquasecurity/tfsec-action@v1.0.0
+        with:
+          working_directory: ./terraform
+          # Ensure code is safe from critical vulnerabilities
+          # Failing the build if critical issues are found:
+          additional_args: --minimum-severity CRITICAL
+
+  checkov:
+    name: Checkov Compliance Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Run Checkov
+        uses: bridgecrewio/checkov-action@master
+        with:
+          directory: ./terraform
+          framework: terraform
+          soft_fail: true # Set to true for portfolio so it doesn't always fail your showcase PRs

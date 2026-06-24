@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#030712] text-slate-200 antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/5 shadow-2xl rounded-2xl overflow-hidden;
+  }
+  
+  .glass-header {
+    @apply bg-black/60 backdrop-blur-2xl border-b border-white/5;
+  }
+  
+  .glow-text-emerald {
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+  }
+  
+  .glow-text-amber {
+    text-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+  }
+
+  .glow-text-red {
+    text-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+  }
+}
