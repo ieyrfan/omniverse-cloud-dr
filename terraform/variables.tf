@@ -22,5 +22,5 @@ variable "openai_api_key" {
   description = "API Key for AI Alerts (OpenAI) - For portfolio demonstration"
   type        = string
   sensitive   = true
-  default     = "sk-dummy-key"
+  default     = ""
 }

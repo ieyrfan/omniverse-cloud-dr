@@ -29,7 +29,7 @@ resource "aws_db_instance" "primary" {
   instance_class         = "db.t3.micro"
   db_name                = "portfoliodb"
   username               = "admin"
-  password               = "REMOVED_PASSWORD" # In real life, use Secrets Manager!
+  manage_master_user_password = true # RDS generates the password and stores it in Secrets Manager
   parameter_group_name   = "default.postgres14"
   skip_final_snapshot    = true
   db_subnet_group_name   = aws_db_subnet_group.main.name

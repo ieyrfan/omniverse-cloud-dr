@@ -25,7 +25,7 @@ def lambda_handler(event, context):
     ai_insight = "AI analysis skipped (No API Key provided)."
     runbook = "Manual failover required. Promote us-west-2 RDS Read Replica to Master."
     
-    if api_key and api_key != "sk-dummy-key":
+    if api_key:
         try:
             url = "https://api.openai.com/v1/chat/completions"
             headers = {
